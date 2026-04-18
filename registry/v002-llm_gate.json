@@ -1,0 +1,45 @@
+{
+  "version": "v002-llm_gate",
+  "parent": null,
+  "generation": 0,
+  "notes": "Rule-gated ensemble: tight heuristic preflop, LLM on flop/turn/river when pot is non-trivial.",
+  "sub_agents": {
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 200,
+        "fold_thresh": 0.36,
+        "call_thresh": 0.50,
+        "raise_thresh": 0.64,
+        "shove_thresh": 0.84
+      }
+    },
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 200,
+        "fold_thresh": 0.28,
+        "call_thresh": 0.42,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.80
+      }
+    },
+    "llm": {
+      "type": "llm",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "timeout": 3.5,
+      "equity_iters": 150,
+      "system_prompt": "You are an elite No Limit Texas Hold'em tournament player. Given a scenario, output EXACTLY one line: `fold`, `check`, `call`, or `raise <amount>`. Prefer value over bluffs. Respect pot odds. Do not over-commit without strong equity. Be aggressive with premium hands in position. Avoid raising the minimum unless polarized. No prose."
+    }
+  },
+  "gate": {
+    "rules": [
+      {"when": "street == 'preflop' and to_call == 0", "use": "tight"},
+      {"when": "street == 'preflop' and to_call <= stack * 0.08", "use": "tight"},
+      {"when": "street in ('flop','turn','river') and pot >= 150", "use": "llm"},
+      {"when": "committed_frac >= 0.30", "use": "lag"}
+    ],
+    "default": "tight"
+  }
+}

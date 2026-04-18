@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.key
+*_api_key.txt
+
+# Runtime artifacts
+artifacts/
+*.log
+*.log.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Local Claude Code settings (project-local config may contain user paths)
+.claude/

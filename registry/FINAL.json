@@ -1,0 +1,65 @@
+{
+  "version": "v009-lag-polar-barrel",
+  "parent": "v008-lag-thin-value",
+  "generation": 6,
+  "notes": "Widen turn/river barrels vs passive fields, tighten marginal preflop calls, and add polar shove rule when deeply committed with strong equity.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.14,
+        "call_thresh": 0.26,
+        "raise_thresh": 0.46,
+        "shove_thresh": 0.7
+      }
+    },
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.36,
+        "call_thresh": 0.5,
+        "raise_thresh": 0.64,
+        "shove_thresh": 0.82
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": "committed_frac >= 0.5 and eq_guess >= 0.55",
+        "use": "lag"
+      },
+      {
+        "when": "to_call > 0 and eq_guess >= committed_frac + 0.015",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'preflop' and to_call == 0 and eq_guess < 0.43",
+        "use": "tight"
+      },
+      {
+        "when": "street == 'preflop' and to_call > 0 and eq_guess < 0.48",
+        "use": "tight"
+      },
+      {
+        "when": "street == 'river' and to_call == 0 and eq_guess >= 0.55",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'turn' and to_call == 0 and eq_guess >= 0.53",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'flop' and to_call == 0 and eq_guess >= 0.58",
+        "use": "lag"
+      },
+      {
+        "when": "committed_frac >= 0.33",
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

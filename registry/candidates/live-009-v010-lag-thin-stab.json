@@ -1,0 +1,69 @@
+{
+  "version": "v010-lag-thin-stab",
+  "parent": "v009-lag-polar-barrel",
+  "generation": 9,
+  "notes": "Tighten preflop opens slightly, widen turn/river stabs vs passive fields, and add a small-bet bluff-catch rule when committed.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.13,
+        "call_thresh": 0.25,
+        "raise_thresh": 0.44,
+        "shove_thresh": 0.7
+      }
+    },
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.38,
+        "call_thresh": 0.52,
+        "raise_thresh": 0.66,
+        "shove_thresh": 0.83
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": "committed_frac >= 0.5 and eq_guess >= 0.52",
+        "use": "lag"
+      },
+      {
+        "when": "to_call > 0 and committed_frac <= 0.15 and eq_guess < 0.42",
+        "use": "tight"
+      },
+      {
+        "when": "to_call > 0 and eq_guess >= committed_frac + 0.01",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'preflop' and to_call == 0 and eq_guess < 0.45",
+        "use": "tight"
+      },
+      {
+        "when": "street == 'preflop' and to_call > 0 and eq_guess < 0.5",
+        "use": "tight"
+      },
+      {
+        "when": "street == 'river' and to_call == 0 and eq_guess >= 0.52",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'turn' and to_call == 0 and eq_guess >= 0.5",
+        "use": "lag"
+      },
+      {
+        "when": "street == 'flop' and to_call == 0 and eq_guess >= 0.55",
+        "use": "lag"
+      },
+      {
+        "when": "committed_frac >= 0.3",
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

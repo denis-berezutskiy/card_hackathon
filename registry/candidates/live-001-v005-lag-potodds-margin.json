@@ -1,0 +1,30 @@
+{
+  "version": "v005-lag-potodds-margin",
+  "parent": "v004-lag-potodds-strict",
+  "generation": 1,
+  "notes": "Adds explicit equity margin above pot odds before calling, and tightens fold threshold slightly to reduce thin calls while preserving pot-odds-correct calls. Raises call_thresh a hair to avoid marginal station spots.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 500,
+        "fold_thresh": 0.22,
+        "call_thresh": 0.34,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78,
+        "potodds_margin": 0.03
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": {
+          "eq_gte_pot_odds_plus_margin": 0.03
+        },
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

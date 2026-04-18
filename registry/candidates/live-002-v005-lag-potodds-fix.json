@@ -1,0 +1,45 @@
+{
+  "version": "v005-lag-potodds-fix",
+  "parent": "v004-lag-potodds-strict",
+  "generation": 2,
+  "notes": "Fix invalid gate rule: use string expression with eq_guess and committed_frac to emulate pot-odds call logic.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.18,
+        "call_thresh": 0.3,
+        "raise_thresh": 0.54,
+        "shove_thresh": 0.77
+      }
+    },
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.28,
+        "call_thresh": 0.42,
+        "raise_thresh": 0.62,
+        "shove_thresh": 0.82
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": "to_call > 0 and eq_guess >= committed_frac + 0.03",
+        "use": "lag"
+      },
+      {
+        "when": "to_call == 0 and street == 'preflop' and eq_guess < 0.35",
+        "use": "tight"
+      },
+      {
+        "when": "committed_frac >= 0.35",
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

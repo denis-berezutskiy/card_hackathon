@@ -1,0 +1,49 @@
+{
+  "version": "v005-lag-potodds-fix",
+  "parent": "v004-lag-potodds-strict",
+  "generation": 1,
+  "notes": "Fix invalid gate rule (dict-when) with a string expression approximating pot-odds call; keep lag thresholds.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.2,
+        "call_thresh": 0.3,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78
+      }
+    },
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.28,
+        "call_thresh": 0.42,
+        "raise_thresh": 0.62,
+        "shove_thresh": 0.82
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": "to_call > 0 and eq_guess >= (to_call / (pot + to_call)) + 0.03",
+        "use": "lag"
+      },
+      {
+        "when": "to_call > 0 and eq_guess < (to_call / (pot + to_call)) - 0.02",
+        "use": "tight"
+      },
+      {
+        "when": "street == 'preflop' and to_call == 0 and eq_guess >= 0.55",
+        "use": "lag"
+      },
+      {
+        "when": "committed_frac >= 0.35",
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "v003-lag-wide",
+  "parent": "v001-lag",
+  "generation": 1,
+  "notes": "Widen calling range further; tighten raise to avoid spew.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.2,
+        "call_thresh": 0.3,
+        "raise_thresh": 0.58,
+        "shove_thresh": 0.8
+      }
+    }
+  },
+  "gate": {
+    "rules": [],
+    "default": "lag"
+  }
+}

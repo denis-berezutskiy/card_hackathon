@@ -1,0 +1,22 @@
+{
+  "version": "v000-tight",
+  "parent": null,
+  "generation": 0,
+  "notes": "Baseline: tight heuristic only, no LLM.",
+  "sub_agents": {
+    "tight": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 250,
+        "fold_thresh": 0.40,
+        "call_thresh": 0.52,
+        "raise_thresh": 0.68,
+        "shove_thresh": 0.85
+      }
+    }
+  },
+  "gate": {
+    "rules": [],
+    "default": "tight"
+  }
+}

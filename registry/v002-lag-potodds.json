@@ -1,0 +1,29 @@
+{
+  "version": "v002-lag-potodds",
+  "parent": "v001-lag",
+  "generation": 1,
+  "notes": "Lower fold/call thresholds to capture bad folds at eq 0.33-0.41 vs pot odds 0.25.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.22,
+        "call_thresh": 0.33,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": {
+          "eq_gte_pot_odds": true
+        },
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

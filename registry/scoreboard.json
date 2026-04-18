@@ -1,0 +1,459 @@
+{
+  "versions": {
+    "v000-tight": {
+      "version": "v000-tight",
+      "config": "registry/v000-tight.json",
+      "elo": 1476.402962701755,
+      "wins": 2,
+      "losses": 4,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v001-lag": {
+      "version": "v001-lag",
+      "config": "registry/v001-lag.json",
+      "elo": 1532.544992833362,
+      "wins": 8,
+      "losses": 4,
+      "matches": 12,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v002-llm_gate": {
+      "version": "v002-llm_gate",
+      "config": "registry/v002-llm_gate.json",
+      "elo": 1443.8851542003379,
+      "wins": 1,
+      "losses": 5,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v002-lag-potodds": {
+      "version": "v002-lag-potodds",
+      "config": "registry/v002-lag-potodds.json",
+      "elo": 1507.4695937914846,
+      "wins": 6,
+      "losses": 6,
+      "matches": 12,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v003-lag-wide": {
+      "version": "v003-lag-wide",
+      "config": "registry/v003-lag-wide.json",
+      "elo": 1529.1710021553913,
+      "wins": 4,
+      "losses": 2,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v004-lag-preflop-call": {
+      "version": "v004-lag-preflop-call",
+      "config": "registry/v004-lag-preflop-call.json",
+      "elo": 1478.223289962231,
+      "wins": 2,
+      "losses": 4,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v003-lag-tight-fold": {
+      "version": "v003-lag-tight-fold",
+      "config": "registry/v003-lag-tight-fold.json",
+      "elo": 1528.077453686682,
+      "wins": 4,
+      "losses": 2,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v004-lag-potodds-strict": {
+      "version": "v004-lag-potodds-strict",
+      "config": "registry/v004-lag-potodds-strict.json",
+      "elo": 1558.014851330098,
+      "wins": 5,
+      "losses": 1,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    },
+    "v005-lag-aggro-value": {
+      "version": "v005-lag-aggro-value",
+      "config": "registry/v005-lag-aggro-value.json",
+      "elo": 1446.210699338658,
+      "wins": 1,
+      "losses": 5,
+      "matches": 6,
+      "pb_score": null,
+      "notes": ""
+    }
+  },
+  "matches": [
+    {
+      "pair": [
+        "v000-tight",
+        "v001-lag"
+      ],
+      "match_index": 0,
+      "winner": "v001-lag",
+      "match_id": "20260418T075005Z",
+      "duration_sec": 60.3,
+      "error": null
+    },
+    {
+      "pair": [
+        "v000-tight",
+        "v001-lag"
+      ],
+      "match_index": 1,
+      "winner": "v001-lag",
+      "match_id": "20260418T075105Z",
+      "duration_sec": 32.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v000-tight",
+        "v001-lag"
+      ],
+      "match_index": 2,
+      "winner": "v001-lag",
+      "match_id": "20260418T075137Z",
+      "duration_sec": 12.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v000-tight",
+        "v002-llm_gate"
+      ],
+      "match_index": 0,
+      "winner": "v000-tight",
+      "match_id": "20260418T075150Z",
+      "duration_sec": 81.4,
+      "error": null
+    },
+    {
+      "pair": [
+        "v000-tight",
+        "v002-llm_gate"
+      ],
+      "match_index": 1,
+      "winner": "v002-llm_gate",
+      "match_id": "20260418T075311Z",
+      "duration_sec": 92.5,
+      "error": null
+    },
+    {
+      "pair": [
+        "v000-tight",
+        "v002-llm_gate"
+      ],
+      "match_index": 2,
+      "winner": "v000-tight",
+      "match_id": "20260418T075444Z",
+      "duration_sec": 65.3,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v002-llm_gate"
+      ],
+      "match_index": 0,
+      "winner": "v001-lag",
+      "match_id": "20260418T075549Z",
+      "duration_sec": 55.2,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v002-llm_gate"
+      ],
+      "match_index": 1,
+      "winner": "v001-lag",
+      "match_id": "20260418T075644Z",
+      "duration_sec": 54.2,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v002-llm_gate"
+      ],
+      "match_index": 2,
+      "winner": "v001-lag",
+      "match_id": "20260418T075739Z",
+      "duration_sec": 68.3,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v002-lag-potodds"
+      ],
+      "match_index": 0,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T080326Z",
+      "duration_sec": 12.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v002-lag-potodds"
+      ],
+      "match_index": 1,
+      "winner": "v001-lag",
+      "match_id": "20260418T080338Z",
+      "duration_sec": 31.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v003-lag-wide"
+      ],
+      "match_index": 0,
+      "winner": "v003-lag-wide",
+      "match_id": "20260418T080409Z",
+      "duration_sec": 29.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v003-lag-wide"
+      ],
+      "match_index": 1,
+      "winner": "v003-lag-wide",
+      "match_id": "20260418T080438Z",
+      "duration_sec": 9.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 0,
+      "winner": "v001-lag",
+      "match_id": "20260418T080448Z",
+      "duration_sec": 15.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v001-lag",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 1,
+      "winner": "v004-lag-preflop-call",
+      "match_id": "20260418T080504Z",
+      "duration_sec": 9.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v003-lag-wide"
+      ],
+      "match_index": 0,
+      "winner": "v003-lag-wide",
+      "match_id": "20260418T080514Z",
+      "duration_sec": 36.1,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v003-lag-wide"
+      ],
+      "match_index": 1,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T080550Z",
+      "duration_sec": 41.1,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 0,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T080631Z",
+      "duration_sec": 104.6,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 1,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T080816Z",
+      "duration_sec": 91.5,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-wide",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 0,
+      "winner": "v004-lag-preflop-call",
+      "match_id": "20260418T080947Z",
+      "duration_sec": 44.1,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-wide",
+        "v004-lag-preflop-call"
+      ],
+      "match_index": 1,
+      "winner": "v003-lag-wide",
+      "match_id": "20260418T081031Z",
+      "duration_sec": 70.4,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v003-lag-tight-fold"
+      ],
+      "match_index": 0,
+      "winner": "v003-lag-tight-fold",
+      "match_id": "20260418T081229Z",
+      "duration_sec": 8.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v003-lag-tight-fold"
+      ],
+      "match_index": 1,
+      "winner": "v003-lag-tight-fold",
+      "match_id": "20260418T081238Z",
+      "duration_sec": 55.2,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v004-lag-potodds-strict"
+      ],
+      "match_index": 0,
+      "winner": "v004-lag-potodds-strict",
+      "match_id": "20260418T081333Z",
+      "duration_sec": 11.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v004-lag-potodds-strict"
+      ],
+      "match_index": 1,
+      "winner": "v004-lag-potodds-strict",
+      "match_id": "20260418T081345Z",
+      "duration_sec": 46.2,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 0,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T081431Z",
+      "duration_sec": 29.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v002-lag-potodds",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 1,
+      "winner": "v002-lag-potodds",
+      "match_id": "20260418T081500Z",
+      "duration_sec": 82.4,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-tight-fold",
+        "v004-lag-potodds-strict"
+      ],
+      "match_index": 0,
+      "winner": "v003-lag-tight-fold",
+      "match_id": "20260418T081622Z",
+      "duration_sec": 6.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-tight-fold",
+        "v004-lag-potodds-strict"
+      ],
+      "match_index": 1,
+      "winner": "v004-lag-potodds-strict",
+      "match_id": "20260418T081629Z",
+      "duration_sec": 77.4,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-tight-fold",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 0,
+      "winner": "v005-lag-aggro-value",
+      "match_id": "20260418T081747Z",
+      "duration_sec": 27.0,
+      "error": null
+    },
+    {
+      "pair": [
+        "v003-lag-tight-fold",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 1,
+      "winner": "v003-lag-tight-fold",
+      "match_id": "20260418T081814Z",
+      "duration_sec": 11.9,
+      "error": null
+    },
+    {
+      "pair": [
+        "v004-lag-potodds-strict",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 0,
+      "winner": "v004-lag-potodds-strict",
+      "match_id": "20260418T081826Z",
+      "duration_sec": 70.3,
+      "error": null
+    },
+    {
+      "pair": [
+        "v004-lag-potodds-strict",
+        "v005-lag-aggro-value"
+      ],
+      "match_index": 1,
+      "winner": "v004-lag-potodds-strict",
+      "match_id": "20260418T081936Z",
+      "duration_sec": 46.2,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Poker bot client
+websockets>=13.0
+httpx>=0.27
+
+# LLM providers
+anthropic>=0.40.0    # Claude
+# DeepSeek uses httpx directly (OpenAI-compatible HTTP API)
+
+# Utilities
+python-dotenv         # optional, for local .env overrides
+pytest>=8.0
+
+# --- Only needed if running the dealer (poker-moker) locally --------------
+# python-telegram-bot>=21.0
+# treys

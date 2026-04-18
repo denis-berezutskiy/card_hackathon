@@ -1,0 +1,39 @@
+{
+  "version": "v004-lag-preflop-call",
+  "parent": "v001-lag",
+  "generation": 1,
+  "notes": "Preflop-specific looser calling; keep postflop disciplined.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.25,
+        "call_thresh": 0.38,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78
+      }
+    },
+    "lag_preflop": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 300,
+        "fold_thresh": 0.18,
+        "call_thresh": 0.28,
+        "raise_thresh": 0.52,
+        "shove_thresh": 0.8
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": {
+          "street": "preflop"
+        },
+        "use": "lag_preflop"
+      }
+    ],
+    "default": "lag"
+  }
+}

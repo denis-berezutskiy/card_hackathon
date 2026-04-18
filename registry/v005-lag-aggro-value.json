@@ -1,0 +1,29 @@
+{
+  "version": "v005-lag-aggro-value",
+  "parent": "v002-lag-potodds",
+  "generation": 2,
+  "notes": "Lower raise_thresh to 0.50 and shove to 0.74 to add value extraction while keeping fold leak fix; more equity iters for stability.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.2,
+        "call_thresh": 0.32,
+        "raise_thresh": 0.5,
+        "shove_thresh": 0.74
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": {
+          "eq_gte_pot_odds": true
+        },
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "v001-lag",
+  "parent": null,
+  "generation": 0,
+  "notes": "Loose-aggressive heuristic: wider calling, earlier raises.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 250,
+        "fold_thresh": 0.28,
+        "call_thresh": 0.42,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78
+      }
+    }
+  },
+  "gate": {
+    "rules": [],
+    "default": "lag"
+  }
+}

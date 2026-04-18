@@ -1,0 +1,29 @@
+{
+  "version": "v004-lag-potodds-strict",
+  "parent": "v002-lag-potodds",
+  "generation": 2,
+  "notes": "Always call when equity >= pot odds + small margin; only fold sub-pot-odds. Targets the bad-fold leak directly via gate, not just thresholds.",
+  "sub_agents": {
+    "lag": {
+      "type": "heuristic",
+      "params": {
+        "equity_iters": 400,
+        "fold_thresh": 0.2,
+        "call_thresh": 0.32,
+        "raise_thresh": 0.55,
+        "shove_thresh": 0.78
+      }
+    }
+  },
+  "gate": {
+    "rules": [
+      {
+        "when": {
+          "eq_gte_pot_odds": true
+        },
+        "use": "lag"
+      }
+    ],
+    "default": "lag"
+  }
+}
