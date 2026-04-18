@@ -43,8 +43,11 @@ to the limit of 5 seconds per call.
 So, yeah, it's an example of vibe-coding, but at the same time -
 a winning example.
 
+Although, it was only one tournament. So, maybe it was just a luck. ☺️
+
 In total, I spent 15$ on Opus 4.7 calls, plus the 4-hour quota
-from my Claude Code PRO subscription.
+from my Claude Code PRO subscription. The last 5$ were spent on the
+"meta-coach" calls during the tournament.
 
 
 # Implementer's (Claude Code Opus 4.7) notes
