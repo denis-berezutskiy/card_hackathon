@@ -18,25 +18,27 @@ what is the best thing that we can do given the resource constraints:
 - Up to 5 seconds for a bot to make a decision
 - Up to 4 GB RAM on the host
 - Up to 30$ in the budget for Claude calls (DeepSeek is almost free)
-- Technical stability is critical (not to lose the connection to
+- Technical stability is crucial (not to lose the connection to
 the dealer's host during the tournament).
 
 It asked me some questions, I mostly agreed on its preferred answers.
 And that's it.
 
-The practice showed the understanding and respecting the constraints
-paid off:
-- A few players lost because they questioned their agents too much
-(even though they knowed about poker more than me), and they spent
-precious time on that alone.
+The practice showed that strictly following the constraints paid off:
+- A few players lost likely because they questioned their agents and
+investigated their decisions too much, and they spent precious time on
+that alone. As a programmer myself, I know how tempting it is to
+dig deep into the code (especially when I understand the domain well).
+But within 120 minutes it's almost impossible to build a large system
+and get to know the implementation details at the same time.
 - At least one player got its bot disconnected from the tournament
-(so the requirement of stability was not respected enough by the agent).
+(so its agent did not invest enough time into stability of the solution).
 - One the strongest competitors got a timeout in one of the final
 rounds, most probably because it was an LLM which was trying to make a
 decision, and it was a tough call. The winner (this) system used only
 heuristics online (LLM was coaching it periodically from another
-process), because from the very beginning we considered the limit
-of 5 seconds per call.
+process), because from the very beginning we aimed to strictly adhere
+to the limit of 5 seconds per call.
 
 So, yeah, it's an example of vibe-coding, but at the same time -
 a winning example.
